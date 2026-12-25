@@ -126,6 +126,10 @@ describe("installSkills", () => {
       assert.deepEqual(installedSkills(), []);
       assert.match(out.text(), /Skill "no-such-skill" not found, skipping\./);
     });
+    it("refuses a skill name with path parts", async () => {
+      assert.equal(await install(stack({ manual: "../skills/node-agent" })), false);
+      assert.deepEqual(installedSkills(), []);
+    });
   });
 
   describe("re-running", () => {
