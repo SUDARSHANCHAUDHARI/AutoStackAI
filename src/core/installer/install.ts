@@ -71,7 +71,8 @@ async function installSkill(skillName: string, aiDir: string): Promise<boolean> 
   const skillSrc = path.join(SKILLS_DIR, skillName);
   const skillDest = path.join(aiDir, "skills", skillName);
 
-  if (!await fs.pathExists(skillSrc)) {
+  // A name with path parts ("../x") would copy from and write to paths outside skills/ and .ai/
+  if (!/^[\w-]+$/.test(skillName) || !await fs.pathExists(skillSrc)) {
     console.log(chalk.yellow(`⚠️  Skill "${skillName}" not found, skipping.`));
     return false;
   }
